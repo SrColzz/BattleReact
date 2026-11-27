@@ -1,0 +1,181 @@
+.contenedor-juego {
+  width: min(100% - 32px, 560px);
+  margin: 0 auto;
+  padding: 28px 0;
+}
+
+.encabezado {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-bottom: 14px;
+  border-bottom: 1px solid #e5e8e8;
+}
+
+.sobrelinea {
+  margin: 0;
+  color: #788484;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+}
+
+.partida {
+  padding-top: 28px;
+}
+
+h1 {
+  margin: 0 0 6px;
+  color: #172626;
+  font-size: clamp(1.35rem, 4vw, 1.7rem);
+  font-weight: 650;
+  letter-spacing: -0.03em;
+}
+
+.instruccion,
+.mensaje,
+.ayuda,
+.pantalla-simple > p:not(.sobrelinea) {
+  color: #697575;
+  font-size: 0.9rem;
+  line-height: 1.5;
+}
+
+.instruccion {
+  margin: 0;
+}
+
+.mensaje {
+  min-height: 1.5em;
+  margin: 14px 0;
+  color: #344646;
+}
+
+.marco-tablero {
+  display: flex;
+  justify-content: center;
+}
+
+.cuadricula {
+  display: grid;
+  grid-template-columns: 22px repeat(6, minmax(0, 1fr));
+  gap: 4px;
+  width: min(100%, 390px);
+}
+
+.esquina-cuadricula,
+.casilla-cuadricula {
+  aspect-ratio: 1;
+}
+
+.etiqueta-coordenada {
+  display: grid;
+  place-items: center;
+  color: #879191;
+  font-size: 0.75rem;
+}
+
+.fila-cuadricula {
+  display: contents;
+}
+
+button {
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+}
+
+.casilla-cuadricula {
+  min-width: 0;
+  padding: 0;
+  border: 1px solid #dce2e1;
+  border-radius: 3px;
+  background: #fff;
+  color: #fff;
+  font-size: 1.2rem;
+  font-weight: 600;
+}
+
+.casilla-cuadricula:hover {
+  border-color: #78918b;
+  background: #f2f6f4;
+}
+
+.casilla-cuadricula.barco-visible {
+  border-color: #708c84;
+  background: #708c84;
+}
+
+.casilla-cuadricula.fallo {
+  border-color: #e5e9e8;
+  background: #eef1f0;
+  color: #9ca6a3;
+}
+
+.casilla-cuadricula.acierto {
+  border-color: #bd6959;
+  background: #bd6959;
+}
+
+.ayuda {
+  margin: 16px 0 0;
+  text-align: center;
+}
+
+.boton-texto {
+  padding: 5px 0 5px 10px;
+  border: 0;
+  background: transparent;
+  color: #76817e;
+  font-size: 0.82rem;
+}
+
+.boton-texto:hover {
+  color: #263a35;
+}
+
+.pantalla-simple {
+  display: grid;
+  min-height: 70vh;
+  align-content: center;
+  justify-items: start;
+  gap: 12px;
+}
+
+.pantalla-simple h1,
+.pantalla-simple p {
+  margin: 0;
+}
+
+.boton-principal {
+  margin-top: 8px;
+  padding: 10px 16px;
+  border: 0;
+  border-radius: 4px;
+  background: #263f39;
+  color: white;
+}
+
+.boton-principal:hover {
+  background: #182d28;
+}
+
+button:focus-visible {
+  outline: 2px solid #496d62;
+  outline-offset: 2px;
+}
+
+@media (max-width: 560px) {
+  .contenedor-juego {
+    padding-top: 18px;
+  }
+
+  .partida {
+    padding-top: 22px;
+  }
+
+  .cuadricula {
+    grid-template-columns: 18px repeat(6, minmax(0, 1fr));
+    gap: 3px;
+  }
+}
