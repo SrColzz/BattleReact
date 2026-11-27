@@ -1,13 +1,16 @@
 import type { Direccion, ResultadoDisparo, TableroJuego } from "./tipos";
 
+// Coordenadas válidas de la cuadrícula de seis por seis.
 const filas = ["A", "B", "C", "D", "E", "F"];
 const columnas = ["1", "2", "3", "4", "5", "6"];
 
+// Calcula las coordenadas de un barco; devuelve [] si se sale del tablero.
 export function obtenerCasillasBarco(
   casillaInicial: string,
   tamaño: number,
   direccion: Direccion,
 ): string[] {
+  // Busca el índice de la fila y columna de inicio dentro de la cuadrícula.
   let filaInicial = -1;
   let columnaInicial = -1;
 
@@ -23,6 +26,7 @@ export function obtenerCasillasBarco(
     }
   }
 
+  // Construye cada casilla avanzando en la orientación solicitada.
   const casillas: string[] = [];
 
   for (let paso = 0; paso < tamaño; paso += 1) {
@@ -50,6 +54,7 @@ export function obtenerCasillasBarco(
   return casillas;
 }
 
+// Comprueba si la coordenada atacada coincide con alguna parte de un barco.
 export function obtenerResultadoDisparo(
   tablero: TableroJuego,
   casillaBuscada: string,
@@ -75,6 +80,8 @@ export function obtenerResultadoDisparo(
   return "fallo";
 }
 
+// La partida se gana cuando existe al menos un barco y todos sus segmentos
+// tienen un disparo acertado.
 export function hayGanador(tablero: TableroJuego): boolean {
   let hayBarcos = false;
 

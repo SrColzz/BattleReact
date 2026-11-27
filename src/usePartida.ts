@@ -14,14 +14,18 @@ import type {
   Fase,
 } from "./tipos";
 
+// Longitudes de los barcos que cada participante debe colocar.
 const tamañosBarcos = [5, 4, 3];
+// Coordenadas disponibles para registrar ataques.
 const filasTablero = ["A", "B", "C", "D", "E", "F"];
 const columnasTablero = ["1", "2", "3", "4", "5", "6"];
 
+// Crea un tablero sin barcos ni disparos.
 function crearTableroVacio(): TableroJuego {
   return { barcos: [], disparos: {} };
 }
 
+// Crea el par de tableros, uno asociado a cada participante.
 function crearTableros(): { 1: TableroJuego; 2: TableroJuego } {
   return {
     1: crearTableroVacio(),
@@ -29,6 +33,7 @@ function crearTableros(): { 1: TableroJuego; 2: TableroJuego } {
   };
 }
 
+// Devuelve la primera longitud de barco que todavía no se colocó.
 function buscarSiguienteTamaño(tablero: TableroJuego): number | undefined {
   for (
     let numeroTamaño = 0;
@@ -56,6 +61,7 @@ function buscarSiguienteTamaño(tablero: TableroJuego): number | undefined {
   return undefined;
 }
 
+// Detecta si alguna casilla propuesta ya pertenece a un barco colocado.
 function barcosSeCruzan(
   barcosColocados: Barco[],
   nuevasCasillas: string[],
@@ -89,6 +95,7 @@ function barcosSeCruzan(
   return false;
 }
 
+// Devuelve el barco recién destruido, si el disparo completó todos sus aciertos.
 function buscarBarcoDestruido(
   tablero: TableroJuego,
   casillaDisparada: string,
@@ -126,7 +133,9 @@ function buscarBarcoDestruido(
   return undefined;
 }
 
+// Hook que concentra el estado y las reglas de una partida.
 export function usePartida(): EstadoPartida {
+  // useState conserva estos valores entre renderizados y actualiza la vista al cambiarlos.
   const [tableros, setTableros] = useState(crearTableros);
   const [fase, setFase] = useState<Fase>("preparacion");
   const [jugadorColocando, setJugadorColocando] = useState<Jugador>(1);
@@ -137,6 +146,7 @@ export function usePartida(): EstadoPartida {
     "Elige un barco y una casilla para colocarlo.",
   );
 
+  // Valores derivados que indican el participante y tablero visibles ahora.
   const estaPreparando = fase === "preparacion";
   const tableroPropio = tableros[jugadorColocando];
 
@@ -156,6 +166,7 @@ export function usePartida(): EstadoPartida {
 
   const siguienteTamaño = buscarSiguienteTamaño(tableroPropio);
 
+  // Valida y registra el barco del participante que está en preparación.
   function colocarBarco(casilla: string) {
     if (siguienteTamaño === undefined) {
       return;
@@ -177,6 +188,7 @@ export function usePartida(): EstadoPartida {
       return;
     }
 
+    // Copia la lista anterior y añade el nuevo barco sin mutar el estado existente.
     const barcosNuevos: Barco[] = [];
     for (let numero = 0; numero < tableroPropio.barcos.length; numero += 1) {
       barcosNuevos[numero] = tableroPropio.barcos[numero];
@@ -212,6 +224,7 @@ export function usePartida(): EstadoPartida {
     }
   }
 
+  // Registra un ataque contra el tablero del rival y resuelve sus consecuencias.
   function disparar(casilla: string) {
     if (tableroRival.disparos[casilla] !== undefined) {
       setMensaje("Esa casilla ya fue atacada. Elige otra.");
@@ -219,6 +232,7 @@ export function usePartida(): EstadoPartida {
     }
 
     const resultado = obtenerResultadoDisparo(tableroRival, casilla);
+    // Copia los ataques previos y añade el resultado de este disparo.
     const disparosNuevos: { [casilla: string]: ResultadoDisparo | undefined } =
       {};
 
@@ -300,6 +314,7 @@ export function usePartida(): EstadoPartida {
     }
   }
 
+  // El clic coloca barcos durante la preparación y dispara durante la partida.
   function alPulsarCasilla(casilla: string) {
     if (estaPreparando) {
       colocarBarco(casilla);
@@ -308,6 +323,7 @@ export function usePartida(): EstadoPartida {
     }
   }
 
+  // Cierra el aviso de cambio de participante y muestra la instrucción del turno.
   function continuarPartida() {
     setMostrarCambioJugador(false);
 
@@ -320,6 +336,7 @@ export function usePartida(): EstadoPartida {
     }
   }
 
+  // Vuelve todos los datos de la partida a su estado inicial.
   function reiniciarPartida() {
     setTableros(crearTableros());
     setFase("preparacion");
@@ -330,6 +347,7 @@ export function usePartida(): EstadoPartida {
     setMensaje("Elige un barco y una casilla para colocarlo.");
   }
 
+  // Alterna entre orientación horizontal y vertical.
   function cambiarDireccion() {
     if (direccion === "horizontal") {
       setDireccion("vertical");
@@ -338,12 +356,14 @@ export function usePartida(): EstadoPartida {
     }
   }
 
+  // La rueda del ratón cambia orientación solo durante la preparación.
   function alMoverRueda() {
     if (estaPreparando) {
       cambiarDireccion();
     }
   }
 
+  // Expone a la pantalla solo los datos y acciones que necesita.
   return {
     fase,
     estaPreparando,

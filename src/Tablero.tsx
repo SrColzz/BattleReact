@@ -4,6 +4,7 @@ import type { Barco, PropiedadesTablero } from "./tipos";
 const filas = ["A", "B", "C", "D", "E", "F"];
 const columnas = ["1", "2", "3", "4", "5", "6"];
 
+// Indica si la coordenada forma parte de alguno de los barcos recibidos.
 function hayBarcoEnEstaCasilla(
   barcos: Barco[],
   casillaBuscada: string,
@@ -25,6 +26,7 @@ function hayBarcoEnEstaCasilla(
   return false;
 }
 
+// Dibuja la cuadrícula y conecta sus casillas con las acciones de la partida.
 export function Tablero({
   barcos,
   disparos,
@@ -32,6 +34,7 @@ export function Tablero({
   alMoverRueda,
   mostrarBarcos,
 }: PropiedadesTablero) {
+  // Prepara los encabezados numerados que aparecen sobre las columnas.
   const encabezadoColumnas: ReactNode[] = [];
   const filasDelTablero: ReactNode[] = [];
 
@@ -48,6 +51,7 @@ export function Tablero({
     );
   }
 
+  // Genera las seis filas y el botón correspondiente a cada coordenada.
   for (let numeroFila = 0; numeroFila < filas.length; numeroFila += 1) {
     const fila = filas[numeroFila];
     const casillasDeEstaFila: ReactNode[] = [];
@@ -70,6 +74,7 @@ export function Tablero({
       let marca = "";
       let textoAccesible = "Casilla " + casilla;
 
+      // Determina la apariencia y el texto accesible según barco y disparo.
       if (mostrarBarcos && hayBarcoEnEstaCasilla(barcos, casilla)) {
         clase = clase + " barco-visible";
       }
@@ -106,6 +111,7 @@ export function Tablero({
     );
   }
 
+  // Durante la colocación, la rueda cambia la orientación y no desplaza la página.
   function manejarRueda(evento: EventoRueda<HTMLDivElement>) {
     if (mostrarBarcos) {
       evento.preventDefault();

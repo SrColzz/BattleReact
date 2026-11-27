@@ -2,7 +2,9 @@ import { Tablero } from "./Tablero";
 import type { PropiedadesVista } from "./tipos";
 import "./App.css";
 
+// Presenta la pantalla adecuada según la fase y el estado del turno.
 export function VistaPartida({ partida }: PropiedadesVista) {
+  // Extrae del estado las propiedades que esta pantalla utiliza.
   const {
     fase,
     estaPreparando,
@@ -18,6 +20,7 @@ export function VistaPartida({ partida }: PropiedadesVista) {
     reiniciarPartida,
   } = partida;
 
+  // Pantalla de privacidad para pasar el dispositivo al siguiente participante.
   if (mostrarCambioJugador && fase !== "terminada") {
     return (
       <main className="contenedor-juego pantalla-simple">
@@ -31,6 +34,7 @@ export function VistaPartida({ partida }: PropiedadesVista) {
     );
   }
 
+  // Pantalla final con el ganador y la opción de empezar otra partida.
   if (fase === "terminada") {
     return (
       <main className="contenedor-juego pantalla-simple">
@@ -44,6 +48,7 @@ export function VistaPartida({ partida }: PropiedadesVista) {
     );
   }
 
+  // Título e indicación cambian según se coloquen barcos o se hagan disparos.
   const titulo = estaPreparando
     ? "Jugador " + jugador + ": coloca tus barcos"
     : "Turno de Jugador " + jugador;
@@ -51,6 +56,7 @@ export function VistaPartida({ partida }: PropiedadesVista) {
     ? "Elige una casilla para colocar el barco. Rueda para cambiar su direccion (" + direccion + ")."
     : "Elige una casilla para disparar.";
 
+  // Vista normal de juego: controles, mensaje y tablero.
   return (
     <main className="contenedor-juego">
       <header className="encabezado">

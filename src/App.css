@@ -1,9 +1,11 @@
+/* Centra el contenido y limita el ancho general de la pantalla de juego. */
 .contenedor-juego {
   width: min(100% - 32px, 560px);
   margin: 0 auto;
   padding: 28px 0;
 }
 
+/* Alinea el identificador del jugador y el botón de reinicio. */
 .encabezado {
   display: flex;
   align-items: center;
@@ -12,6 +14,7 @@
   border-bottom: 1px solid #e5e8e8;
 }
 
+/* Estilo pequeño para etiquetas superiores como el número de jugador. */
 .sobrelinea {
   margin: 0;
   color: #788484;
@@ -20,10 +23,12 @@
   letter-spacing: 0.12em;
 }
 
+/* Separa el contenido de juego del encabezado. */
 .partida {
   padding-top: 28px;
 }
 
+/* Jerarquía visual del título y textos informativos. */
 h1 {
   margin: 0 0 6px;
   color: #172626;
@@ -32,6 +37,7 @@ h1 {
   letter-spacing: -0.03em;
 }
 
+/* Apariencia compartida por instrucciones, mensajes y pantallas simples. */
 .instruccion,
 .mensaje,
 .ayuda,
@@ -41,21 +47,25 @@ h1 {
   line-height: 1.5;
 }
 
+/* Ajusta los márgenes del texto de ayuda durante el turno. */
 .instruccion {
   margin: 0;
 }
 
+/* Reserva espacio para mensajes y evita saltos en el diseño. */
 .mensaje {
   min-height: 1.5em;
   margin: 14px 0;
   color: #344646;
 }
 
+/* Centra la cuadrícula dentro del área disponible. */
 .marco-tablero {
   display: flex;
   justify-content: center;
 }
 
+/* Crea siete columnas: coordenadas de fila más las seis casillas del tablero. */
 .cuadricula {
   display: grid;
   grid-template-columns: 22px repeat(6, minmax(0, 1fr));
@@ -63,11 +73,13 @@ h1 {
   width: min(100%, 390px);
 }
 
+/* Mantiene cuadradas las casillas y el espacio de la esquina. */
 .esquina-cuadricula,
 .casilla-cuadricula {
   aspect-ratio: 1;
 }
 
+/* Centra las letras y números que identifican las coordenadas. */
 .etiqueta-coordenada {
   display: grid;
   place-items: center;
@@ -75,16 +87,19 @@ h1 {
   font-size: 0.75rem;
 }
 
+/* Permite que los elementos de cada fila participen directamente en la cuadrícula. */
 .fila-cuadricula {
   display: contents;
 }
 
+/* Hereda la tipografía y muestra el cursor de interacción. */
 button {
   color: inherit;
   font: inherit;
   cursor: pointer;
 }
 
+/* Estilo base para cada casilla interactiva del tablero. */
 .casilla-cuadricula {
   min-width: 0;
   padding: 0;
@@ -96,32 +111,38 @@ button {
   font-weight: 600;
 }
 
+/* Realza la casilla bajo el puntero. */
 .casilla-cuadricula:hover {
   border-color: #78918b;
   background: #f2f6f4;
 }
 
+/* Color que revela la ubicación propia de un barco en preparación. */
 .casilla-cuadricula.barco-visible {
   border-color: #708c84;
   background: #708c84;
 }
 
+/* Marca visual para un disparo que no encontró barco. */
 .casilla-cuadricula.fallo {
   border-color: #e5e9e8;
   background: #eef1f0;
   color: #9ca6a3;
 }
 
+/* Marca visual para un disparo acertado. */
 .casilla-cuadricula.acierto {
   border-color: #bd6959;
   background: #bd6959;
 }
 
+/* Presentación de la ayuda secundaria bajo el tablero. */
 .ayuda {
   margin: 16px 0 0;
   text-align: center;
 }
 
+/* Botón discreto usado para acciones secundarias del encabezado. */
 .boton-texto {
   padding: 5px 0 5px 10px;
   border: 0;
@@ -130,10 +151,12 @@ button {
   font-size: 0.82rem;
 }
 
+/* Cambio de color al pasar el puntero por el botón secundario. */
 .boton-texto:hover {
   color: #263a35;
 }
 
+/* Centra verticalmente avisos de cambio de jugador y fin de partida. */
 .pantalla-simple {
   display: grid;
   min-height: 70vh;
@@ -142,11 +165,13 @@ button {
   gap: 12px;
 }
 
+/* Quita márgenes predeterminados en el contenido de esas pantallas. */
 .pantalla-simple h1,
 .pantalla-simple p {
   margin: 0;
 }
 
+/* Apariencia del botón principal para continuar o reiniciar. */
 .boton-principal {
   margin-top: 8px;
   padding: 10px 16px;
@@ -156,15 +181,18 @@ button {
   color: white;
 }
 
+/* Estado de interacción del botón principal. */
 .boton-principal:hover {
   background: #182d28;
 }
 
+/* Indicador visible al navegar con teclado. */
 button:focus-visible {
   outline: 2px solid #496d62;
   outline-offset: 2px;
 }
 
+/* Reduce espacios y adapta la cuadrícula a pantallas estrechas. */
 @media (max-width: 560px) {
   .contenedor-juego {
     padding-top: 18px;
